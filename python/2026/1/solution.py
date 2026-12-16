@@ -28,13 +28,8 @@ def __load_input_from_file(inputfile: click.Path):
 
 
 def __parse_input(data):
-    raise NotImplementedError("parse_input is not yet implemented!")
-
-
-def __part_1(gamedata) -> int:
-    # implement part one here
     counts = {}
-    for item in gamedata:
+    for item in data:
         item_int = int(item)
         if item_int in counts:
             counts[item_int] += 1
@@ -43,14 +38,23 @@ def __part_1(gamedata) -> int:
 
     counts = {k: v for k, v in sorted(counts.items(), key=lambda item: item[1])}
 
-    top_3 = list(counts)[-3:]
+    return counts
+
+
+def __part_1(gamedata) -> int:
+    # implement part one here
+
+    top_3 = list(gamedata)[-3:]
 
     return top_3[0] * top_3[1] * top_3[2]
 
 
 def __part_2(gamedata) -> int:
     # implement part two here
-    raise NotImplementedError("Solution 2 is not yet implemented!")
+
+    bottom_3 = list(gamedata)[0:3]
+
+    return bottom_3[0] * bottom_3[1] * bottom_3[2]
 
 
 @click.command(help="Run the solution for a part: 1|2")
@@ -69,7 +73,8 @@ def main(index: int, debug: bool, inputfile: click.Path):
         install(show_locals=True)
         logger.debug(" ...Done.")
 
-    gamedata = __load_input_from_file(inputfile)
+    rawdata = __load_input_from_file(inputfile)
+    gamedata = __parse_input(rawdata)
 
     if index == 1:
         logger.info(">>> Solving for part 1")
