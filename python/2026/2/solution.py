@@ -59,7 +59,16 @@ def __part_1(gamedata) -> int:
 
 def __part_2(gamedata) -> int:
     # implement part two here
-    raise NotImplementedError("Solution 2 is not yet implemented!")
+    new_gamedata = ""
+    counts = {"r": 0, "v": 0, "b": 0, "g": 0, "y": 0, "o": 0}
+
+    for item in gamedata:
+        counts[item] += 1
+
+    for k, v in counts.items():
+        new_gamedata += k * v
+
+    return __part_1(new_gamedata)
 
 
 @click.command(help="Run the solution for a part: 1|2")
